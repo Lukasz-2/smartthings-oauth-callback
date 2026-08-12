@@ -1,0 +1,49 @@
+﻿<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SmartThings OAuth Callback</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+      main { width: min(36rem, calc(100vw - 2rem)); }
+      a { color: #a5b4fc; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>SmartThings OAuth</h1>
+      <p>Przekierowuje autoryzacje do aplikacji.</p>
+      <p>Jezeli przegladarka nie przejdzie dalej automatycznie, uzyj linku ponizej.</p>
+      <p><a id="fallback" href="#">Kontynuuj</a></p>
+    </main>
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var target = params.get('target');
+        var fallback = document.getElementById('fallback');
+
+        if (!target || !/^https?:\/\//i.test(target)) {
+          document.querySelector('p').textContent = 'Brakuje poprawnego parametru target.';
+          fallback.removeAttribute('href');
+          return;
+        }
+
+        params.delete('target');
+        var query = params.toString();
+        var separator = target.indexOf('?') === -1 ? '?' : '&';
+        var destination = target + (query ? separator + query : '');
+        fallback.href = destination;
+        window.location.replace(destination);
+      }());
+    </script>
+  </body>
+</html>
