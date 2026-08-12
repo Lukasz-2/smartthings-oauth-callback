@@ -21,26 +21,15 @@
   <body>
     <main>
       <h1>SmartThings OAuth</h1>
-      <p>Przekierowuje autoryzacje do aplikacji.</p>
+      <p>Przekierowuje autoryzacje do SierakiHome.</p>
       <p>Jezeli przegladarka nie przejdzie dalej automatycznie, uzyj linku ponizej.</p>
-      <p><a id="fallback" href="#">Kontynuuj</a></p>
+      <p><a id="fallback" href="http://192.168.32.25:3000/api/smartthings/oauth/callback">Kontynuuj</a></p>
     </main>
     <script>
       (function () {
-        var params = new URLSearchParams(window.location.search);
-        var target = params.get('target');
+        var target = 'http://192.168.32.25:3000/api/smartthings/oauth/callback';
+        var destination = target + window.location.search;
         var fallback = document.getElementById('fallback');
-
-        if (!target || !/^https?:\/\//i.test(target)) {
-          document.querySelector('p').textContent = 'Brakuje poprawnego parametru target.';
-          fallback.removeAttribute('href');
-          return;
-        }
-
-        params.delete('target');
-        var query = params.toString();
-        var separator = target.indexOf('?') === -1 ? '?' : '&';
-        var destination = target + (query ? separator + query : '');
         fallback.href = destination;
         window.location.replace(destination);
       }());
